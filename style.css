@@ -1,0 +1,215 @@
+/* ==========================================
+   DISEÑO SAIYAJIN COMPLETAMENTE ACTUALIZADO
+   ========================================== */
+
+/* --- CONFIGURACIONES ELEMENTALES --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    background-color: #0b0114;
+    /* Fondo estrellado espacial continuo para rellenar los lados en PC */
+    background-image: 
+        radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 40px),
+        radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 30px),
+        linear-gradient(135deg, #0f021e 25%, #190132 100%);
+    background-size: 550px 550px, 350px 350px, 100% 100%;
+    background-position: 0 0, 40px 60px, 0 0;
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* --- ESTILO DE LA PORTADA (LA TARJETA INICIAL) --- */
+.pantalla-introduccion {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 20px;
+    background: radial-gradient(circle, #200433 0%, #06000c 100%);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.tarjeta-sobre {
+    max-width: 380px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.06);
+    border: 3px solid #ff9100; /* Naranja esferas del dragón */
+    border-radius: 24px;
+    padding: 45px 30px;
+    text-align: center;
+    box-shadow: 0 0 35px rgba(255, 145, 0, 0.35);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.esfera-decorativa {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    display: inline-block;
+    animation: flotarBoton 2s infinite ease-in-out;
+}
+
+.titulo-tarjeta {
+    color: #ff9100;
+    font-size: 2rem;
+    font-family: 'Impact', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px rgba(255, 145, 0, 0.4);
+    line-height: 1.2;
+}
+
+.subtitulo-tarjeta {
+    color: #e2d2ec;
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 35px;
+}
+
+.btn-abrir-invitacion {
+    background: linear-gradient(135deg, #ffcc00 0%, #ff9100 100%);
+    color: #150024;
+    border: none;
+    padding: 16px 32px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(255, 204, 0, 0.4);
+    transition: all 0.25s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-abrir-invitacion:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(255, 204, 0, 0.6);
+    background: linear-gradient(135deg, #ffe066 0%, #ff9e1b 100%);
+}
+
+/* --- CONTENEDOR DE LA INVITACIÓN (A MEDIDA DE CELULAR) --- */
+.web-wrapper {
+    width: 100%;
+    max-width: 480px; /* Tamaño teléfono perfecto cuando se abre en PC */
+    background-color: #fff;
+    box-shadow: 0 0 45px rgba(255, 145, 0, 0.4);
+    border-left: 2px solid rgba(255, 145, 0, 0.2);
+    border-right: 2px solid rgba(255, 145, 0, 0.2);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    animation: aparecerSuave 0.6s ease-out;
+}
+
+/* Oculta la invitación hasta que se pulse el botón abrir */
+.oculto {
+    display: none !important;
+}
+
+.page-slide {
+    width: 100%;
+    background-color: #fff;
+}
+
+.slide-img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* --- BOTÓN FLOTANTE DE CONTROL DE AUDIO --- */
+.control-audio {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 999;
+    background: rgba(255, 145, 0, 0.85);
+    color: white;
+    border: 2px solid white;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: transform 0.2s;
+}
+
+.control-audio:hover {
+    transform: scale(1.1);
+}
+
+/* --- SECCIÓN Y BOTÓN DE CONFIRMACIÓN AL FINAL --- */
+.button-section {
+    background-color: #fcaed4; /* Acople de color con el fondo de tu última tarjeta */
+    padding: 25px 20px 60px 20px;
+    text-align: center;
+    width: 100%;
+    margin-top: -3px;
+}
+
+.btn-confirmar {
+    display: inline-block;
+    width: 90%;
+    max-width: 320px;
+    background: linear-gradient(135deg, #ff9100 0%, #ff4500 100%);
+    color: white;
+    text-decoration: none;
+    padding: 16px 20px;
+    font-weight: 900;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    border-radius: 50px;
+    letter-spacing: 1px;
+    border: 3px solid #ffffff;
+    box-shadow: 0 8px 20px rgba(255, 69, 0, 0.5), inset 0 0 10px rgba(255, 255, 255, 0.4);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    animation: flotarBoton 2s infinite ease-in-out;
+}
+
+.btn-confirmar:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(255, 69, 0, 0.7), inset 0 0 15px rgba(255, 255, 255, 0.6);
+    background: linear-gradient(135deg, #ff9e1b 0%, #ff5512 100%);
+}
+
+/* --- ANIMACIONES --- */
+@keyframes flotarBoton {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes aparecerSuave {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Adaptación para pantallas de teléfonos pequeños */
+@media (max-width: 480px) {
+    .control-audio {
+        top: 15px;
+        right: 15px;
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+}

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Revelación de Género!</title>
+    <!-- Enlace al archivo de estilos separado -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ELEMENTO DE AUDIO (Invisible) -->
+    <audio id="musica-fondo" src="musica.mp3" loop></audio>
+
+    <!-- PANTALLA 1: LA TARJETA DE BIENVENIDA -->
+    <div id="pantalla-tarjeta" class="pantalla-introduccion">
+        <div class="tarjeta-sobre">
+            <div class="esfera-decorativa">⭐</div>
+            <h1 class="titulo-tarjeta">¡Tienes una <br>Misión Secreta!</h1>
+            <p class="subtitulo-tarjeta">Has recibido una invitación exclusiva para un gran evento familiar...</p>
+            <button class="btn-abrir-invitacion" onclick="revelarInvitacion()">ABRIR INVITACIÓN ✉️</button>
+        </div>
+    </div>
+
+    <!-- PANTALLA 2: LA INVITACIÓN COMPLETA (Oculta al principio) -->
+    <div id="pantalla-invitacion" class="web-wrapper oculto">
+        
+        <!-- Botón flotante opcional para pausar/reproducir la música dentro de la invitación -->
+        <button id="btn-control-musica" class="control-audio" onclick="controlarMusica()">🔊</button>
+        
+        <!-- Imagen 1: Cuenta Regresiva -->
+        <section class="page-slide">
+            <img src="cuenta regresiva.jfif" alt="¡Comenzó la cuenta regresiva!" class="slide-img">
+        </section>
+
+        <!-- Imagen 2: Misión Secreta -->
+        <section class="page-slide">
+            <img src="mision secreta.jfif" alt="Una misión secreta está a punto de ser revelada" class="slide-img">
+        </section>
+
+        <!-- Imagen 3: Nuevo Guerrero -->
+        <section class="page-slide">
+            <img src="nuevo guerrero.jfif" alt="Muy pronto conoceremos al nuevo guerrero de nuestra familia" class="slide-img">
+        </section>
+
+        <!-- Imagen 4: Vamos a ser papás -->
+        <section class="page-slide">
+            <img src="vamos a ser papas.jfif" alt="Ni antes ni después... ¡Vamos a ser papás!" class="slide-img">
+        </section>
+
+        <!-- Imagen 5: ¿Goku? -->
+        <section class="page-slide">
+            <img src="goku.jfif" alt="¿Será un pequeño Saiyajin como Goku?" class="slide-img">
+        </section>
+
+        <!-- Imagen 6: ¿Pan? -->
+        <section class="page-slide">
+            <img src="pan.jfif" alt="¿O una dulce pero poderosa Saiyajin como Pan?" class="slide-img">
+        </section>
+
+        <!-- Imagen 7: Sobre Cerrado + Botón de Confirmación -->
+        <section class="page-slide">
+            <img src="sobre cerrado.jfif" alt="¡Te esperamos para esta gran revelación! Traer sobre cerrado" class="slide-img">
+            
+            <!-- Contenedor del botón de asistencia -->
+            <div class="button-section">
+                <a href="https://form.jotform.com/261825874185064" target="_blank" class="btn-confirmar">
+                    ⭐ Confirmar Asistencia ⭐
+                </a>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- SCRIPT PARA CONTROLAR EL CAMBIO DE PANTALLA Y EL AUDIO -->
+    <script>
+        const reproductor = document.getElementById('musica-fondo');
+        const botonMusica = document.getElementById('btn-control-musica');
+
+        function revelarInvitacion() {
+            const tarjeta = document.getElementById('pantalla-tarjeta');
+            const invitacion = document.getElementById('pantalla-invitacion');
+            
+            // Intentar reproducir el audio inmediatamente al hacer clic
+            reproductor.play().catch(error => {
+                console.log("El navegador bloqueó el audio temporalmente:", error);
+            });
+            
+            // Animación de salida de la portada
+            tarjeta.style.opacity = '0';
+            tarjeta.style.transform = 'scale(0.95)';
+            
+            setTimeout(() => {
+                tarjeta.style.display = 'none';
+                invitacion.classList.remove('oculto');
+                window.scrollTo(0, 0);
+            }, 500);
+        }
+
+        // Función extra para que el usuario pueda mutear la música si lo desea
+        function controlarMusica() {
+            if (reproductor.paused) {
+                reproductor.play();
+                botonMusica.innerText = "🔊";
+            } else {
+                reproductor.pause();
+                botonMusica.innerText = "🔇";
+            }
+        }
+    </script>
+
+</body>
+</html>
